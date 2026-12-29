@@ -1,0 +1,53 @@
+// node build.mjs: turns flavors.json into index.html. Uses photos/<id>.webp when there is one, otherwise draws the pint.
+import fs from 'node:fs';
+const flavors=JSON.parse(fs.readFileSync('flavors.json','utf8')).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),show=s=>s===10?'10':s.toFixed(1),band=s=>s>=5?Math.floor(s*2)/2:0;
+// ice cream color, mix-in color, mix-in shape
+const LOOK={'cookies-and-cups':['#a9a3b3','#2b2224','chunk'],'cinnamon-roll-centers':['#f8ead2','#7a4326','swirl'],'nana-s-no-bake-cookies':['#f3dc9b','#55301d','chunk'],'buckeye-bawl':['#f0e2c8','#5a3220','chunk'],'pb-snickers-frownie':['#c9a390','#3f241a','chunk'],'turtle-frownie':['#cbd98a','#a85a22','swirl'],'dirty-earl':['#e8d9c0','#2b2224','chunk'],'white-chocolate-macadamia-nut-cookie-dough':['#fbeed0','#cf9450','chunk'],'mega-chunk-butterfinger-frownie':['#f3dfbd','#d9782a','chunk'],'butterfinger-frownie':['#f3dfbd','#d9782a','swirl'],'strawberry-rhubarb-crisp':['#fbe9df','#d03a45','swirl'],'cookie-dough-eo':['#cdd0d8','#2f2a30','ball'],'cookie-circus':['#fff0f3','#ee3f8b','chip'],'circus-sad-imal-cookies':['#fff0f3','#ee3f8b','ball'],'melancholy-mint-chip':['#cfeac2','#3b2420','chip'],'dirty-mint-chip':['#cfeac2','#3b2420','chunk'],'monster-cookie-dough':['#eccb98','#3f86d8','ball'],'moody-maple-bar':['#f3e3c6','#b05f22','swirl'],'banana-pudding-pie':['#ffe9a0','#cf8a35','chunk'],'sad-apple':['#d5e58c','#c08a4a','chunk'],'pumpkin-pie-pop-tart':['#f9e2b4','#d8691c','swirl'],'chocatella':['#74432e','#371a10','swirl']};
+const SPOTS=[[38,38,20],[60,26,-15],[82,40,35],[50,50,-30],[72,54,10],[94,54,-20],[28,54,40]];
+const draw=f=>{const [c,m,k]=LOOK[f.id]||['#ffd0dc','#7a4326','chip'];
+ const mix=k==='swirl'?`<path d="M22 52q18-20 38-8t42-6M34 34q18-14 50 0M40 62q22-10 58-2" fill="none" stroke="${m}" stroke-width="5" stroke-linecap="round"/>`:SPOTS.map(([x,y,r])=>k==='ball'?`<circle cx="${x}" cy="${y}" r="5.5" fill="${m}"/>`:`<rect x="${x-(k==='chip'?2:6)}" y="${y-4}" width="${k==='chip'?4:12}" height="9" rx="2" fill="${m}" transform="rotate(${r} ${x} ${y})"/>`).join('');
+ const d=(9.2-f.score)*2.2;// the lower the score, the deeper the frown
+ return `<svg viewBox="0 0 120 160" aria-hidden="true"><ellipse cx="62" cy="152" rx="44" ry="6" fill="#3a1410" opacity=".16"/><path d="M13 68C7 34 32 12 60 12s53 22 47 56z" fill="${c}"/>${mix}<path d="M76 14c24 6 37 26 31 54H88c6-22 2-42-12-54z" fill="#3a1410" opacity=".1"/><path d="M28 44c3-12 11-19 21-22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65"/><path d="M16 66h88l-9 82q-1 5-6 5H31q-5 0-6-5z" fill="#fffaf2"/><path d="M19 90h82l-4.6 42H23.6z" fill="${c}"/><path d="M84 66h20l-9 82q-1 5-6 5H77z" fill="#3a1410" opacity=".1"/><rect x="11" y="61" width="98" height="11" rx="5.5" fill="#fffaf2"/><path d="M88 61h15.5a5.5 5.5 0 0 1 0 11H88z" fill="#3a1410" opacity=".1"/><path d="M24 70h13v12a6.5 6.5 0 0 1-13 0zM42 70h9v5a4.5 4.5 0 0 1-9 0z" fill="${c}"/><circle cx="60" cy="111" r="17" fill="#fffaf2"/><circle cx="54" cy="107" r="2.4" fill="#3a1410"/><circle cx="66" cy="107" r="2.4" fill="#3a1410"/><path d="M52 ${(116+d/3).toFixed(1)}Q60 ${(116-d).toFixed(1)} 68 ${(116+d/3).toFixed(1)}" fill="none" stroke="#3a1410" stroke-width="2.6" stroke-linecap="round"/></svg>`};
+const pic=f=>fs.existsSync(`photos/${f.id}.webp`)?`<img src="photos/${f.id}.webp" alt="" width="440" height="440">`:draw(f);
+const LAYER=s=>s>=10?['#d41f4a','#fff']:s>=9.5?['#ff7d95','#3a1410']:s>=9?['#ffa9b7','#3a1410']:s>=8.5?['#ffcdb8','#3a1410']:s>=8?['#ffe08f','#3a1410']:s>=7.5?['#fff0cc','#3a1410']:s>=7?['#cdebd3','#3a1410']:s>=6.5?['#9ad8c3','#3a1410']:s>=5.5?['#d9a377','#3a1410']:['#8a4a33','#fff'];
+const DRIP=(()=>{let d='M0 0',x=0;const L=[30,14,48,20,36,10,26,52,16,40,22,12,44];for(let i=0;x<2400;i++){const w=34+(i*17)%30,h=L[i%13],r=w/2;d+=`V${h-4>r?h-r:h/2}q0 ${r} ${r} ${r}t${r}-${r}`;x+=w;d+=`V12q0-8 9-8t9 8`;x+=18}return d+'V0z'})();
+// the winner gets its own layer, then one layer per half point
+const groups=[];flavors.forEach((f,i)=>{const g=groups.at(-1);if(i>1&&g.band===band(f.score))g.list.push(f);else groups.push({band:band(f.score),list:[f]})});
+const card=f=>`<li class="pint">${pic(f)}<div><p class="score">${show(f.score)}</p><h2>${esc(f.name)}</h2><p class="recipe">${esc(f.recipe)}</p>${f.review?`<p class="note">${esc(f.review)}</p>`:''}<details><summary>Ingredients</summary><p>${esc(f.ingredients)}</p></details></div></li>`;
+const tiers=groups.map((g,i)=>{const [c,t]=LAYER(g.band);return `<section class="tier${i?'':' top'}" style="--c:${c};--t:${t}"><ol class="in pints">${g.list.map(card).join('')}</ol><svg class="drip" viewBox="0 0 2400 76" preserveAspectRatio="xMinYMin slice" aria-hidden="true"><use href="#drip" fill="${c}"/></svg></section>`}).join('\n');
+const [hc,ht]=LAYER(groups[0].band),desc=`The definitive ranking of ${flavors.length} Sadboy Creamery pints, according to exactly one person.`;
+fs.writeFileSync('index.html',`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pint Sized Opinion</title><meta name="description" content="${desc}">
+<link rel="canonical" href="https://pints.iteration.wtf/"><meta property="og:url" content="https://pints.iteration.wtf/"><meta property="og:title" content="Pint Sized Opinion"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta name="theme-color" content="${hc}">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Figtree:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:${hc};color:#3a1410;color-scheme:light;font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,.score,.top h2{font-family:Chango,'Arial Black',sans-serif;font-weight:400;line-height:1;text-wrap:balance}
+h1,h2,p,ol{margin:0;padding:0}.in{max-width:1160px;margin:auto;padding:0 max(16px,4vw)}
+header{color:${ht};padding-top:clamp(32px,5vw,64px)}h1{font-size:clamp(38px,8vw,84px)}header p{margin-top:14px;font-size:18px}
+.tier{position:relative;padding:clamp(56px,7vw,84px) 0 28px;background:var(--c);color:var(--t)}.top{padding-top:24px}
+.drip{position:absolute;left:0;top:100%;width:100%;height:54px;z-index:1;pointer-events:none;margin-top:-1px;display:block}
+.pints{display:grid;grid-template-columns:1fr 1fr;gap:32px 48px;list-style:none}
+.pint{display:grid;grid-template-columns:clamp(120px,17vw,200px) 1fr;gap:24px;align-items:center}
+.pint>img,.pint>svg{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.score{font-size:52px;letter-spacing:-.03em}h2{font-weight:700;font-size:21px;line-height:1.2;margin:8px 0 6px;text-wrap:balance}
+.recipe{font-size:15px;line-height:1.35}.note{font-size:18px;margin-top:10px;white-space:pre-line;overflow-wrap:anywhere}
+details{font-size:15px;margin-top:4px}summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.top .pints{grid-template-columns:1fr}.top .pint{grid-template-columns:1fr minmax(0,460px);gap:48px}.top .pint>img,.top .pint>svg{order:2}
+.top .score{font-size:clamp(96px,16vw,190px)}.top h2{font-size:clamp(26px,3.6vw,42px);line-height:1.1;margin:16px 0 14px}.top .note{font-size:clamp(18px,2.1vw,24px);line-height:1.4;max-width:30em}
+footer{background:#3a1410;color:#ffe9d6;padding:92px 0 48px}footer p{margin-bottom:8px;max-width:65ch}footer h2{font:400 clamp(28px,4.5vw,48px)/1.05 Chango,'Arial Black',sans-serif;margin:0 0 14px}footer .love{font-size:20px;max-width:36em}.links{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:24px 0 36px}.btn{background:#d41f4a;color:#fff;font-weight:700;text-decoration:none;border-radius:99px;padding:12px 24px}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+@media(max-width:860px){.pints{grid-template-columns:1fr}}
+@media(max-width:640px){.pint{grid-template-columns:116px 1fr;gap:16px;align-items:start}.score{font-size:40px}h2{font-size:19px}.top .pint{grid-template-columns:1fr;gap:12px}.top .pint>img,.top .pint>svg{order:0;width:min(100%,320px);margin:auto}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><path id="drip" d="${DRIP}"/></svg>
+<header><div class="in"><h1>Pint Sized Opinion</h1><p>The definitive ranking of <a href="https://www.sadboycreamery.com/">Sadboy Creamery</a> pints, according to exactly one person.</p></div></header>
+<main>${tiers}</main>
+<footer><div class="in"><h2>I love this shop</h2><p class="love">Every pint here is from Sadboy Creamery in Denver. I'm a big supporter, as you can tell from the ${flavors.length} flavors up there. Go get a pint.</p><p class="links"><a class="btn" href="https://www.sadboycreamery.com/">Visit Sadboy Creamery</a><a href="https://www.hotplate.com/sadboycreamery">Order a pint on Hotplate</a></p><p>Photos and ingredients are the shop's. Recipes can change, so check with them about allergies. This is a fan page and isn't affiliated with the shop.</p><p><a href="https://iteration.wtf/">iteration.wtf</a></p></div></footer>
+</body></html>
+`);
+console.log(flavors.length+' flavors, '+fs.readdirSync('.').includes('photos')+' photos');

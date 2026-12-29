@@ -1,0 +1,178 @@
+[
+ {
+  "id": "cinnamon-roll-centers",
+  "name": "Cinnamon Roll Centers",
+  "score": 10,
+  "review": "the best flavor, incredible cream cheese frosting ice cream, are kidding me it's like you're eating the betty crocker out of the tub and THERE'S CINNAMON ROLLS TOO????",
+  "recipe": "Cream Cheese Frosting Ice Cream, Cinnamon Roll Filling Swirl, Soft Cinnamon Roll Center Chunks",
+  "ingredients": "milk, cream, sugar, cream cheese, organic blue agave, cheesecake pudding mix, eggs, cinnamon roll cake (flour, coconut oil), salt, vietnamese cinnamon, glucose, lactic acid, xanthan gum"
+ },
+ {
+  "id": "dirty-earl",
+  "name": "Dirty Earl",
+  "score": 9.5,
+  "review": "perhaps their signature flavor. a delightful spin on cookies and cream",
+  "recipe": "Earl Grey Ice Cream, Oreo Cookies",
+  "ingredients": "milk, cream, sugar, Oreo cookies, organic blue agave, amaretto, eggs, salt, organic earl grey tea, xanthan gum"
+ },
+ {
+  "id": "banana-pudding-pie",
+  "name": "Banana Pudding Pie",
+  "score": 9.4,
+  "review": "surprising banger, i've already liked the banana ice cream from the No Bake flavor, but the addition of thinly sliced bananas was a treat.",
+  "recipe": "Swirls of Fresh Banana & Rum-Kissed Vanilla Bean Ice Cream, Nilla Wafers, Fresh Banana Slices",
+  "ingredients": "milk, cream, sugar, organic blue agave, bananas, eggs, Nilla wafers, spiced rum, vanilla bean paste, salt, xanthan gum, food coloring (yellow)"
+ },
+ {
+  "id": "cookie-dough-eo",
+  "name": "Cookie Dough-eo",
+  "score": 9.2,
+  "review": "a cookie dough worthy of sadboy, absolutley packed with goodness",
+  "recipe": "Brown Sugar Ice Cream, Homemade Cookie Dough Chunks, Dark Milk Chocolate Shards, Oreo Chunks, Oreo Fudge Swirl",
+  "ingredients": "milk, cream, brown sugar, sugar, organic blue agave, Oreos, eggs, cookie dough (flour, butter, malted milk powder, vanilla), 40% & 62% chocolate, coconut oil, corn syrup, salt, glucose, xanthan gum"
+ },
+ {
+  "id": "buckeye-bawl",
+  "name": "Buckeye Bawl",
+  "score": 8.5,
+  "review": "sleeper pick, the malted ice cream provides a wonderful backdrop for the peanut butter chocolate buckeyes. can be a bit chunky for those who don't dig that.",
+  "recipe": "Malted Vanilla Ice Cream, Peanut Butter & Chocolate Buckeye Ball Chunks",
+  "ingredients": "milk, cream, sugar, blue agave, peanut butter, chocolate, coconut oil, eggs, malted milk powder (contains wheat), salt, Madagascar vanilla, xanthan gum"
+ },
+ {
+  "id": "chocatella",
+  "name": "Chocatella",
+  "score": 8.5,
+  "review": "their first chocolate ice cream base. the banana and hazelnute is very subtle and i think the name + description made me think it was going to be more nutella + banana + chocolate. but all in all a very good chocolate. it had the chocolate stracciatella layered throghout as well",
+  "recipe": "Dark Chocolate Ice Cream with Notes of Hazelnut & Banana, Dark Chocolate Stracciatella Freckles",
+  "ingredients": "milk, cream, sugar, organic blue agave, nesquick, 75% dark chocolate, Dutch cocoa, nutella (hazelnuts), coconut oil, vanilla, banana, egg, salt, glucose, xanthan gum"
+ },
+ {
+  "id": "dirty-mint-chip",
+  "name": "Dirty Mint Chip",
+  "score": 8.5,
+  "review": "mint chip ice cream with oreos? reminds me of a place i grew up on in new jersey",
+  "recipe": "Freckled Fresh Peppermint & Bourbon Vanilla Ice Cream, Salted Milk & White Chocolate Shards, Oreos",
+  "ingredients": "milk, cream, sugar, organic blue agave, Oreos, eggs, milk & white chocolate, coconut oil, fresh mint leaves, homemade bourbon vanilla bean extract, glucose, salt, pure peppermint extract, xanthan gum, food coloring"
+ },
+ {
+  "id": "mega-chunk-butterfinger-frownie",
+  "name": "Mega Chunk Butterfinger Frownie",
+  "score": 8.5,
+  "review": "was never a butter finger guy, but the crispiness against the soft ice cream is a texture banger",
+  "recipe": "Madagascar Vanilla Bean Ice Cream, Fuuudgy Brownie Chunks, Butterfinger Candy Bar Chunks, Peanut Butter Magic Shell",
+  "ingredients": "milk, cream, sugar, organic blue agave, brownies, eggs, Butterfingers, peanut butter, coconut oil, Madagascar vanilla bean extract & paste, glucose, salt, xanthan gum"
+ },
+ {
+  "id": "cookies-and-cups",
+  "name": "Cookies & Cups",
+  "score": 8.4,
+  "review": "You had me at oreos and peanut butter cups. The real separator for this one is the ice cream made of oreo cookies.",
+  "recipe": "Oreo Ice Cream, Peanut Butter Ice Cream, Oreo Cookies, Reese's PB Egg Chunks",
+  "ingredients": "milk, cream, sugar, organic blue agave, eggs, Oreos, peanut butter, Reese's Pumpkins, vanilla bean paste, glucose,salt, xanthan gum"
+ },
+ {
+  "id": "butterfinger-frownie",
+  "name": "Butterfinger Frownie",
+  "score": 8,
+  "review": "it's okay, i prefer straight up butterfinger",
+  "recipe": "Madagascar Vanilla Bean Ice Cream, Fuuudgy Brownie Chunks, Butterfinger Candy Bar Chunks, Peanut Butter Magic Shell",
+  "ingredients": "milk, cream, sugar, organic blue agave, brownies, eggs, Butterfingers, peanut butter, coconut oil, Madagascar vanilla bean extract & paste, glucose, salt, xanthan gum"
+ },
+ {
+  "id": "monster-cookie-dough",
+  "name": "Monster Cookie Dough",
+  "score": 8,
+  "review": "cookies dough rocks,",
+  "recipe": "Peanut Butter Ice Cream, Gobs of Monster Cookie Dough with Mini M&Ms & Reese’s PB Chips",
+  "ingredients": "milk, cream, peanut butter, sugar, organic blue agave, monster cookie dough (flour, oats, coconut oil), eggs, mini M&Ms, Reese’s peanut butter chips, butter, vanilla, salt, xanthan gum"
+ },
+ {
+  "id": "nana-s-no-bake-cookies",
+  "name": "Nana's No-Bake Cookies",
+  "score": 8,
+  "review": "",
+  "recipe": "Fresh Banana Ice Cream, Chocolate Peanut Butter No-Bake Cookies",
+  "ingredients": "milk, cream, sugar, organic blue agave, bananas, no-bake cookies (sugar, oats, milk, peanut butter, butter, cocoa, vanilla, salt), egg, salt, xanthan gum"
+ },
+ {
+  "id": "pb-snickers-frownie",
+  "name": "PB Snickers Frownie",
+  "score": 8,
+  "review": "",
+  "recipe": "Snickers Candy Bar Ice Cream, Salted Caramel, Roasted Peanuts, Fudgy Brownies, Melt-in-your-Mouth Peanut Butter Swirl",
+  "ingredients": "milk, snickers, cream, sugar, organic blue agave, eggs, brownies, peanut butter, coconut oil, salted caramel, peanuts, salt, xanthan gum"
+ },
+ {
+  "id": "pumpkin-pie-pop-tart",
+  "name": "Pumpkin Pie Pop Tart",
+  "score": 8,
+  "review": "",
+  "recipe": "Brown Sugar Vanilla Ice Cream, Pumpkin Pie Swirl, Brown Sugar Cinnamon Pop Tart Cookie Chunks",
+  "ingredients": "milk, cream, sugar, blue agave, eggs, pumpkin, flour, almond flour, butter, cinnamon, molasses, vanilla, corn syrup, salt, glucose, xanthan gum"
+ },
+ {
+  "id": "circus-sad-imal-cookies",
+  "name": "Circus Sad-imal Cookies",
+  "score": 7.5,
+  "review": "",
+  "recipe": "Birthday Cake Batter Ice Cream, Frosted Circus Animal Cookie Pieces, Rainbow Sprinkles, Funfetti Cake Chunks",
+  "ingredients": "milk, cream, sugar, organic blue agave, circus animal cookies, funfetti cake (flour, coconut oil, corn syrup, vanilla), rainbow sprinkles, eggs, salt, natural flavor (birthday cake), glucose, xanthan gum"
+ },
+ {
+  "id": "cookie-circus",
+  "name": "Cookie Circus",
+  "score": 7.5,
+  "review": "",
+  "recipe": "Birthday Cake Batter Ice Cream, Frosted Circus Animal Cookie Pieces, Rainbow Sprinkles, Funfetti Cake Chunks",
+  "ingredients": "milk, cream, sugar, organic blue agave, circus animal cookies, funfetti cake (flour, coconut oil, corn syrup, vanilla), rainbow sprinkles, eggs, salt, natural flavor (birthday cake), glucose, xanthan gum"
+ },
+ {
+  "id": "melancholy-mint-chip",
+  "name": "Melancholy Mint Chip",
+  "score": 7.5,
+  "review": "i am one of those people who loves mint chip. nothing too special about this one, but still solid",
+  "recipe": "Freckled Fresh Peppermint & Bourbon Vanilla Ice Cream, Salted Milk & White Chocolate Shards",
+  "ingredients": "milk, cream, sugar, organic blue agave, eggs, milk & white chocolate, coconut oil, fresh mint leaves, homemade bourbon vanilla bean extract, glucose, salt, pure peppermint extract, xanthan gum, food coloring"
+ },
+ {
+  "id": "strawberry-rhubarb-crisp",
+  "name": "Strawberry Rhubarb Crisp",
+  "score": 7.5,
+  "review": "",
+  "recipe": "Buttermilk Ice Cream, Buttery Crisp Crumble, Strawberry Rhubarb Swirl",
+  "ingredients": "buttermilk, cream, rhubarb, strawberries, sugar, organic blue agave, crisp crumble (butter, flour, coconut oil, oats, vanilla), lemon juice, salt, citric acid, glucose, vegetable glycerin, xanthan gum"
+ },
+ {
+  "id": "turtle-frownie",
+  "name": "Turtle Frownie",
+  "score": 7,
+  "review": "",
+  "recipe": "Pistachio & Vanilla Ice Cream Swirl, Fuuudgy Brownie Chunks, Brown Butter Pecans, Sea Salted Caramel Drizzles",
+  "ingredients": "milk, cream, sugar, organic blue agave, brownies, eggs, caramel (corn syrup), pure pistachio paste, pecans, butter, salt, xanthan gum, food coloring"
+ },
+ {
+  "id": "sad-apple",
+  "name": "Sad Apple",
+  "score": 6.5,
+  "review": "",
+  "recipe": "Apple Jacks Cereal Milk Ice Cream, Gobs of Gooey Butter Pecan Cake",
+  "ingredients": "milk, cream, sugar, organic blue agave, gooey butter cake, pecans, egg, Apple Jacks cereal, glucose, cinnamon, salt, xanthan gum, food coloring"
+ },
+ {
+  "id": "white-chocolate-macadamia-nut-cookie-dough",
+  "name": "White Chocolate Macadamia Nut Cookie Dough",
+  "score": 6.5,
+  "review": "",
+  "recipe": "White Chocolate Ice Cream, Cookie Dough Chunks, Salted White Chocolate Shards, Golden Toasted Macadamia Nuts",
+  "ingredients": "milk, cream, sugar, organic blue agave, eggs, cookie dough (flour, butter, coconut oil, malted milk powder, vanilla), white chocolate, macadamia nuts, salt, xanthan gum"
+ },
+ {
+  "id": "moody-maple-bar",
+  "name": "Moody Maple Bar",
+  "score": 6,
+  "review": "",
+  "recipe": "Maple Bar Donut Ice Cream, Maple Bacon Caramel Ribbons, Maple Bar Crunchies",
+  "ingredients": "milk, cream, sugar, maple syrup, egg, pecans, butter, caramel, bacon, coconut oil, salt, glucose, maple flavor, xanthan gum"
+ }
+]
